@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Valid non-returned orders keep trimmed category names and get revenue = quantity * unit_price.,"483 clean rows kept (444 non-returned, 39 returned). Categories cleaned (e.g. ""home "" -> ""Home"").",PASS,retail-sales-clean.csv (483 rows); total non-returned revenue = 699180.0
+T02,Missing or empty input,Rows missing unit_price should be moved to quality-log.csv and left out of the clean file.,8 rows with missing unit_price quarantined; 0 missing prices left in retail-sales-clean.csv.,PASS,quality-log.csv (missing unit_price rows); checked isna().sum() == 0
+T03,Constraint violation,Exact duplicate order_ids keep only the first row; invalid dates get quarantined.,25 exact duplicates dropped and 10 rows with invalid-date quarantined; 0 duplicates or bad dates left.,PASS,quality-log.csv (42 total logged rows); 483 + 25 + 17 = 525
